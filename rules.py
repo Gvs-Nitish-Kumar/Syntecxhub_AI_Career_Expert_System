@@ -1,43 +1,33 @@
-rules = [
+rules = {
+    "Artificial Intelligence": [
+        "likes_math",
+        "likes_coding",
+        "likes_problem_solving"
+    ],
 
-{
-"conditions":
-["likes_math","likes_coding"],
+    "Data Science": [
+        "likes_data",
+        "likes_math"
+    ],
 
-"result":
-"Artificial Intelligence"
-},
+    "Web Development": [
+        "likes_web",
+        "likes_design",
+        "likes_coding"
+    ],
 
-{
-"conditions":
-["likes_design"],
+    "Cyber Security": [
+        "likes_security",
+        "likes_problem_solving"
+    ],
 
-"result":
-"UI/UX Design"
-},
+    "UI/UX Design": [
+        "likes_design",
+        "likes_creativity"
+    ],
 
-{
-"conditions":
-["likes_web"],
-
-"result":
-"Web Development"
-},
-
-{
-"conditions":
-["likes_data"],
-
-"result":
-"Data Science"
-},
-
-{
-"conditions":
-["likes_security"],
-
-"result":
-"Cyber Security"
+    "Android Development": [
+        "likes_mobile",
+        "likes_coding"
+    ]
 }
-
-]

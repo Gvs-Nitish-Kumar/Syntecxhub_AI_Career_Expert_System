@@ -1,70 +1,115 @@
 from rules import rules
+from report import save_report
 
+print("=" * 45)
+print("AI Career Recommendation Expert System")
+print("Version 2.0")
+print("=" * 45)
 
-facts=[]
+name = input("Enter your name: ")
+
+facts = []
 
 
 def ask(question):
 
-    answer=input(question).lower()
+    while True:
 
-    return answer=="yes"
+        answer = input(
+            question + " (yes/no): "
+        ).lower()
 
+        if answer in ["yes", "no"]:
+            return answer == "yes"
 
-
-print("=== AI Career Recommendation Expert System ===")
-
-
-if ask("Do you enjoy mathematics? (yes/no): "):
-    facts.append("likes_math")
-
-
-if ask("Do you enjoy coding? (yes/no): "):
-    facts.append("likes_coding")
+        print(
+            "Please enter only yes or no."
+        )
 
 
-if ask("Do you enjoy designing? (yes/no): "):
-    facts.append("likes_design")
+questions = {
+    "likes_math":
+        "Do you enjoy Mathematics?",
+
+    "likes_coding":
+        "Do you enjoy Coding?",
+
+    "likes_problem_solving":
+        "Do you enjoy Problem Solving?",
+
+    "likes_data":
+        "Do you enjoy Data Analysis?",
+
+    "likes_web":
+        "Do you enjoy Websites?",
+
+    "likes_design":
+        "Do you enjoy Designing?",
+
+    "likes_security":
+        "Do you enjoy Security topics?",
+
+    "likes_creativity":
+        "Do you enjoy Creative work?",
+
+    "likes_mobile":
+        "Do you enjoy Mobile Apps?"
+}
 
 
-if ask("Do you enjoy websites? (yes/no): "):
-    facts.append("likes_web")
+for fact, question in questions.items():
+
+    if ask(question):
+        facts.append(fact)
 
 
-if ask("Do you enjoy data analysis? (yes/no): "):
-    facts.append("likes_data")
+scores = {}
+
+for domain, conditions in rules.items():
+
+    matched = 0
+
+    for condition in conditions:
+
+        if condition in facts:
+            matched += 1
+
+    score = int(
+        matched /
+        len(conditions)
+        * 100
+    )
+
+    scores[domain] = score
 
 
-if ask("Do you enjoy security topics? (yes/no): "):
-    facts.append("likes_security")
+print("\n" + "=" * 45)
+print("Career Recommendation Report")
+print("=" * 45)
 
+for domain, score in scores.items():
+
+    print(f"{domain}: {score}%")
+
+
+best = max(
+    scores,
+    key=scores.get
+)
+
+print("\nRecommended Domain:")
+print(best)
 
 print("\nInference Process:")
 
-found=False
+for condition in rules[best]:
+
+    if condition in facts:
+        print("✓", condition)
 
 
-for rule in rules:
+save_report(name, scores)
 
-    if all(
-        condition in facts
-        for condition
-        in rule["conditions"]
-    ):
-
-        print(
-            f"Matched → {rule['conditions']}"
-        )
-
-        print(
-            f"\nRecommended Domain: {rule['result']}"
-        )
-
-        found=True
-
-
-if not found:
-
-    print(
-        "\nNo recommendation found."
-    )
+print(
+    "\nReport saved as career_report.txt"
+)

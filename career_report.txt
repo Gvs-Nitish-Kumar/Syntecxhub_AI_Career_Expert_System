@@ -1,0 +1,10 @@
+AI Career Recommendation Expert System
+=====================================
+Name: nitish
+
+Artificial Intelligence: 100%
+Data Science: 50%
+Web Development: 66%
+Cyber Security: 50%
+UI/UX Design: 0%
+Android Development: 50%
