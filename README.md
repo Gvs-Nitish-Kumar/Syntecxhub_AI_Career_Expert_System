@@ -2,11 +2,19 @@
 
 
 
+\## Version
+
+
+
+2.0
+
+
+
 \## Project Description
 
 
 
-This project is a Rule-Based Expert System developed using Python. It asks users questions about their interests and recommends a suitable career domain based on predefined IF-THEN rules.
+The AI Career Recommendation Expert System is a Python-based Rule-Based Expert System that recommends suitable technology domains based on a user's interests and skills. The system asks users a series of questions and uses predefined IF-THEN rules and forward chaining to infer the most appropriate career path.
 
 
 
@@ -14,15 +22,21 @@ This project is a Rule-Based Expert System developed using Python. It asks users
 
 
 
-\* User-friendly question-answer interface
+\* User name input
+
+\* Multiple career domain recommendations
+
+\* Career match percentages
 
 \* Rule-based inference engine
 
 \* Forward chaining mechanism
 
-\* Career recommendations in different domains
+\* Displays inference process and reasoning
 
-\* Displays the inference process
+\* Automatic report generation (`career\_report.txt`)
+
+\* Simple command-line interface
 
 
 
@@ -32,9 +46,33 @@ This project is a Rule-Based Expert System developed using Python. It asks users
 
 \* Python
 
-\* Rule-Based Expert System
+\* Rule-Based Expert Systems
 
 \* Forward Chaining
+
+\* File Handling
+
+\* Git
+
+\* GitHub
+
+
+
+\## Supported Domains
+
+
+
+\* Artificial Intelligence
+
+\* Data Science
+
+\* Web Development
+
+\* Cyber Security
+
+\* UI/UX Design
+
+\* Android Development
 
 
 
@@ -48,9 +86,13 @@ Syntecxhub\_AI\_Career\_Expert\_System/
 
 ├── rules.py
 
+├── report.py
+
 ├── requirements.txt
 
-└── README.md
+├── README.md
+
+└── .gitignore
 
 
 
@@ -60,13 +102,45 @@ Syntecxhub\_AI\_Career\_Expert\_System/
 
 1\. Open Command Prompt.
 
-2\. Navigate to the project folder.
+2\. Navigate to the project folder:
 
-3\. Run:
+
+
+cd C:\\Users\\gvsni\\OneDrive\\Desktop\\Syntecxhub\_AI\_Career\_Expert\_System
+
+
+
+3\. Run the project:
 
 
 
 python main.py
+
+
+
+\## Sample Output
+
+
+
+Enter your name: Nitish
+
+
+
+Recommended Domain:
+
+Artificial Intelligence
+
+
+
+Artificial Intelligence: 100%
+
+Data Science: 50%
+
+Web Development: 33%
+
+
+
+Report saved as career\_report.txt
 
 
 
@@ -76,7 +150,7 @@ python main.py
 
 GVS Nitish Kumar
 
-B.Tech CSE
+B.Tech - Computer Science and Engineering
 
 Narayana Engineering College, Gudur
 
